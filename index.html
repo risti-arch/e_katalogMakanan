@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Katalog Kuliner Tradisional Malang</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#fdf8f6',
+                            100: '#fbe8e6',
+                            500: '#9b2c2c', // Marun kuliner khas
+                            600: '#7b1f1f',
+                            700: '#5c1616',
+                            800: '#3d0f0f',
+                            900: '#280a0a',
+                        },
+                        amberWarm: {
+                            500: '#d97706',
+                            600: '#b45309',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-brand-50 dark:bg-zinc-950 text-zinc-800 dark:text-zinc-100 min-h-screen flex flex-col transition-colors duration-300">
+
+    <!-- Header & Top Navigation -->
+    <header class="sticky top-0 z-40 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800 shadow-sm transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-brand-500 text-white p-2.5 rounded-xl shadow-md flex items-center justify-center">
+                    <i class="fa-solid fa-utensils text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base sm:text-lg tracking-tight leading-tight text-brand-700 dark:text-brand-100">Kuliner Malang</h1>
+                    <p class="text-xs text-zinc-500 dark:text-zinc-400 font-medium">E-Katalog & Etalase Digital Resmi (13 Menu)</p>
+                </div>
+            </div>
+
+            <div class="flex items-center space-x-3">
+                <!-- Theme Toggle Button -->
+                <button id="themeToggle" class="p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon dark:hidden text-amber-600"></i>
+                    <i class="fa-solid fa-sun hidden dark:block text-amber-400"></i>
+                </button>
+                
+                <!-- About Info Button -->
+                <a href="#aboutSection" class="hidden sm:inline-flex items-center space-x-2 text-xs font-semibold bg-brand-100 dark:bg-brand-900/60 text-brand-700 dark:text-brand-300 px-3.5 py-2 rounded-xl hover:bg-brand-200 dark:hover:bg-brand-900 transition">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>Tentang Penelitian</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow">
+        <!-- Hero Section -->
+        <section class="relative bg-gradient-to-br from-brand-700 via-brand-600 to-brand-900 text-white py-12 px-4 sm:px-6 lg:px-8 shadow-inner overflow-hidden">
+            <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            <div class="max-w-7xl mx-auto relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="max-w-2xl text-center md:text-left">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 backdrop-blur-md text-brand-100 mb-4 border border-white/20">
+                        <i class="fa-solid fa-award text-amber-400"></i> Model ADDIE & Pelestarian Budaya Tervalidasi
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4 leading-tight">
+                        E-Katalog Kuliner Tradisional Malang
+                    </h2>
+                    <p class="text-brand-100 text-sm sm:text-base mb-6 leading-relaxed">
+                        Menjaga resep, bahan, dan nilai budaya 8 makanan & 5 minuman khas Malang, lengkap dengan tautan Google Maps langsung ke lokasi warung mitra.
+                    </p>
+                    
+                    <!-- Quick Stats Badge Row -->
+                    <div class="flex flex-wrap justify-center md:justify-start gap-3">
+                        <div class="bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15 flex items-center space-x-2.5">
+                            <i class="fa-solid fa-bowl-food text-amber-400 text-lg"></i>
+                            <div>
+                                <div class="text-lg font-bold">13 Menu</div>
+                                <div class="text-[10px] text-brand-200 uppercase tracking-wider">8 Makanan | 5 Minuman</div>
+                            </div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15 flex items-center space-x-2.5">
+                            <i class="fa-solid fa-store text-amber-400 text-lg"></i>
+                            <div>
+                                <div class="text-lg font-bold">Mitra Resmi</div>
+                                <div class="text-[10px] text-brand-200 uppercase tracking-wider">Langsung ke Google Maps</div>
+                            </div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md px-4 py-2.5 rounded-xl border border-white/15 flex items-center space-x-2.5">
+                            <i class="fa-solid fa-star text-amber-400 text-lg"></i>
+                            <div>
+                                <div class="text-lg font-bold">75.0 SUS</div>
+                                <div class="text-[10px] text-brand-200 uppercase tracking-wider">Kategori Good</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search & Filter Card Box -->
+                <div class="w-full md:w-96 bg-white dark:bg-zinc-900 p-5 rounded-2xl shadow-xl border border-zinc-200 dark:border-zinc-800 text-zinc-800 dark:text-zinc-100">
+                    <label for="searchInput" class="block text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">Cari Kuliner Malang</label>
+                    <div class="relative mb-4">
+                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-zinc-400">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </span>
+                        <input type="text" id="searchInput" placeholder="Cari makanan, minuman, atau lokasi..." 
+                            class="w-full pl-10 pr-4 py-2.5 bg-zinc-50 dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 text-zinc-800 dark:text-zinc-100 transition">
+                    </div>
+
+                    <div class="text-xs font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">Kategori Utama</div>
+                    <div id="categoryFilters" class="flex gap-2">
+                        <button data-category="Semua" class="cat-btn flex-1 py-2 rounded-xl text-xs font-semibold bg-brand-500 text-white transition shadow-sm">Semua (13)</button>
+                        <button data-category="Makanan" class="cat-btn flex-1 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition">Makanan (8)</button>
+                        <button data-category="Minuman" class="cat-btn flex-1 py-2 rounded-xl text-xs font-semibold bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700 transition">Minuman (5)</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Catalog Section with Detailed Cards -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">Etalase Menu Kuliner & Minuman Tradisional</h3>
+                    <p class="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">Klik tombol Google Maps pada warung mitra untuk langsung membuka petunjuk arah.</p>
+                </div>
+                <div id="resultCount" class="text-xs font-semibold bg-zinc-200 dark:bg-zinc-800 px-3 py-1.5 rounded-lg text-zinc-700 dark:text-zinc-300">
+                    Menampilkan 13 menu
+                </div>
+            </div>
+
+            <!-- Grid Container for Detailed Cards -->
+            <div id="catalogGrid" class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- JavaScript will dynamically render rich cards here -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden text-center py-16 bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 mt-4">
+                <div class="text-brand-500 text-4xl mb-3"><i class="fa-solid fa-face-frowning"></i></div>
+                <h4 class="text-lg font-bold text-zinc-800 dark:text-zinc-200">Kuliner tidak ditemukan</h4>
+                <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1">Coba gunakan kata kunci pencarian yang lain.</p>
+                <button onclick="resetSearch()" class="mt-4 px-4 py-2 bg-brand-500 text-white text-xs font-semibold rounded-xl hover:bg-brand-600 transition">Reset Pencarian</button>
+            </div>
+        </section>
+
+        <!-- About & Research Info Section -->
+        <section id="aboutSection" class="bg-white dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-800 py-16 px-4 sm:px-6 lg:px-8 transition-colors">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- About Research -->
+                <div class="lg:col-span-2 space-y-4">
+                    <span class="inline-block px-3 py-1 rounded-md text-xs font-bold bg-brand-100 dark:bg-brand-900/50 text-brand-700 dark:text-brand-300 uppercase tracking-wider">Latar Belakang Penelitian</span>
+                    <h3 class="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">Pelestarian Warisan Kuliner Tradisional Malang</h3>
+                    <p class="text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">
+                        Kuliner tradisional adalah warisan budaya takbenda. Banyak resep Malang diwariskan secara lisan dalam keluarga dan berisiko hilang bila usaha tidak diteruskan. Katalog ini mendokumentasikannya secara tertulis dan membantu pelaku usaha yang belum punya kehadiran digital memadai. Dikembangkan dengan model ADDIE (Analisis, Desain, Pengembangan, Implementasi, Evaluasi).
+                    </p>
+                    <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-zinc-50 dark:bg-zinc-800/60 p-4 rounded-xl border border-zinc-200 dark:border-zinc-700">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <div class="p-2 bg-amber-500/10 text-amber-600 dark:text-amber-400 rounded-lg">
+                                    <i class="fa-solid fa-chart-line text-base"></i>
+                                </div>
+                                <h4 class="font-bold text-sm text-zinc-900 dark:text-zinc-100">Hasil Uji Kegunaan (SUS)</h4>
+                            </div>
+                            <p class="text-xs text-zinc-500 dark:text-zinc-400">
+                                Skor rata-rata <strong class="text-zinc-800 dark:text-zinc-200">75.0</strong> dari 20 responden. Kategori <strong>Acceptable (Good)</strong>, di atas batas kelayakan 70. Tertinggi 87.5, Terendah 62.5.
+                            </p>
+                        </div>
+                        <div class="bg-zinc-50 dark:bg-zinc-800/60 p-4 rounded-xl border border-zinc-200 dark:border-zinc-700">
+                            <div class="flex items-center space-x-3 mb-2">
+                                <div class="p-2 bg-brand-500/10 text-brand-600 dark:text-brand-400 rounded-lg">
+                                    <i class="fa-solid fa-bullhorn text-base"></i>
+                                </div>
+                                <h4 class="font-bold text-sm text-zinc-900 dark:text-zinc-100">Masukan Responden</h4>
+                            </div>
+                            <p class="text-xs text-zinc-500 dark:text-zinc-400">
+                                Penambahan peta lokasi langsung menuju warung via Google Maps dan tombol berbagi WhatsApp interaktif pada setiap kartu.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mitra Pelaku Usaha List -->
+                <div class="bg-zinc-50 dark:bg-zinc-800/40 p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-2 mb-4">
+                            <i class="fa-solid fa-store text-brand-600 dark:text-brand-400"></i>
+                            <h4 class="font-bold text-base text-zinc-900 dark:text-zinc-100">Pelaku Usaha Mitra Utama</h4>
+                        </div>
+                        <ul class="space-y-3 text-xs text-zinc-600 dark:text-zinc-300">
+                            <li class="border-b border-zinc-200 dark:border-zinc-700 pb-2">
+                                <strong class="text-zinc-900 dark:text-zinc-100 block">Bakso Cak To Dilem Kepanjen</strong>
+                                <span class="text-[11px] text-zinc-500">Jl. Ahmad Yani (area Jl. Sidoluhur), Desa Dilem, Kepanjen</span>
+                            </li>
+                            <li class="border-b border-zinc-200 dark:border-zinc-700 pb-2">
+                                <strong class="text-zinc-900 dark:text-zinc-100 block">Cwie Mie Pelita Kuliner Kepanjen</strong>
+                                <span class="text-[11px] text-zinc-500">Ruko Kantor Pos, Jl. Kawi No. 25, Banurejo, Kepanjen</span>
+                            </li>
+                            <li class="border-b border-zinc-200 dark:border-zinc-700 pb-2">
+                                <strong class="text-zinc-900 dark:text-zinc-100 block">Orem-Orem AREMA</strong>
+                                <span class="text-[11px] text-zinc-500">Jl. Galunggung No. 56f, Gading Kasri, Kota Malang</span>
+                            </li>
+                            <li>
+                                <strong class="text-zinc-900 dark:text-zinc-100 block">Ronde Titoni Malang</strong>
+                                <span class="text-[11px] text-zinc-500">Jl. Zainul Arifin No. 17, Sukoharjo, Kota Malang</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-zinc-200 dark:border-zinc-700 text-[10px] text-zinc-400 italic">
+                        Sumber: Laporan penelitian "E-Katalog Berbasis Web sebagai Sarana Pelestarian dan Promosi Kuliner Tradisional Malang".
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-zinc-900 text-zinc-400 py-8 px-4 text-center text-xs border-t border-zinc-800">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 E-Katalog Kuliner Tradisional Malang. All rights reserved.</p>
+            <div class="flex space-x-4">
+                <span class="hover:text-white transition">Model ADDIE</span>
+                <span>&bull;</span>
+                <span class="hover:text-white transition">8 Makanan & 5 Minuman</span>
+                <span>&bull;</span>
+                <span class="hover:text-white transition">Malang Raya</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Box -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 bg-zinc-900 text-white text-xs px-4 py-3 rounded-xl shadow-xl transform translate-y-16 opacity-0 transition-all duration-300 flex items-center gap-2 border border-zinc-800">
+        <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
+        <span id="toastMsg">Berhasil disalin!</span>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Database of 13 Traditional Culinary Items of Malang (8 Makanan & 5 Minuman)
+        const culinaryData = [
+            // --- MAKANAN (8 Item) ---
+            {
+                id: 1,
+                name: "Bakso Malang",
+                category: "Makanan",
+                desc: "Bakso daging sapi khas Malang yang disajikan bersama tahu, pangsit goreng renyah, siomay kukus, dan mi dalam kuah kaldu bening yang gurih.",
+                ingredients: ["Daging Sapi", "Tahu Putih", "Pangsit Goreng", "Siomay", "Mi Kuning", "Kaldu Sapi"],
+                culture: "Merupakan ikon kuliner legendaris Malang yang menyebar ke seluruh Nusantara dengan ciri khas ragam isian gorengan dan siomay.",
+                mitra: "Bakso Cak To Dilem Kepanjen",
+                location: "Jl. Ahmad Yani (area Jl. Sidoluhur), Desa Dilem, Kec. Kepanjen, Kab. Malang",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=Bakso+Cak+To+Dilem+Kepanjen+Malang",
+                image: "https://i.ibb.co/QFkzcn1J/Bakso-Malang.jpg",
+            },
+            {
+                id: 2,
+                name: "Cwie Mie",
+                category: "Makanan",
+                desc: "Mi kuning pipih bertekstur lembut dengan topping ayam cincang halus menyerupai abon putih, disajikan bersama pangsit, bakso, dan kuah kaldu terpisah.",
+                ingredients: ["Mi Pipih Halus", "Ayam Cincang Putih", "Pangsit Rebus/Goreng", "Daun Bawang", "Kuah Kaldu Ayam"],
+                culture: "Kuliner peranakan Tionghoa yang berakar kuat di Malang, dibedakan dari taburan ayam halus dan minyak bawang khasnya.",
+                mitra: "Cwie Mie Pelita Kuliner Kepanjen",
+                location: "Ruko Kantor Pos sebelah Mr. Mac, Jl. Kawi No. 25, Banurejo, Kepanjen, Kab. Malang",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=Cwie+Mie+Pelita+Kepanjen+Malang",
+                image: "cwiemie.jpg",
+            },
+            {
+                id: 3,
+                name: "Orem-Orem",
+                category: "Makanan",
+                desc: "Masakan berkuah santan kental berisi irisan tempe iris, tahu, dan ketupat, disajikan hangat dengan taburan bawang goreng dan kecap.",
+                ingredients: ["Tempe Iris", "Tahu", "Ketupat/Lontong", "Santan Kelapa", "Bumbu Kuning Rempah"],
+                culture: "Makanan tradisional khas Malang yang dulunya merupakan hidangan hajatan atau perayaan penting masyarakat lokal.",
+                mitra: "Orem-Orem AREMA",
+                location: "Jl. Galunggung No. 56f, Gading Kasri, Kec. Klojen, Kota Malang",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=Orem+Orem+AREMA+Malang",
+                image: "orem.jpg",
+            },
+            {
+                id: 4,
+                name: "Tahu Campur",
+                category: "Makanan",
+                desc: "Campuran tahu goreng, lontong, tauge, selada segar, mi kuning, dan potongan daging sapi atau kikil/babat dalam kuah petis berkaldu gurih.",
+                ingredients: ["Tahu Goreng", "Lontong", "Kikil/Daging Sapi", "Bumbu Petis", "Selada & Tauge", "Krupuk Udang"],
+                culture: "Kuliner kaya rempah dan petis udang khas Jawa Timur yang populer dinikmati pada malam hari.",
+                mitra: "Tahu Campur Talang Agung",
+                location: "Jl. Raya Talang Agung, Anggrungan, Talangagung, Kec. Kepanjen, Kab. Malang",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=Tahu+Campur+Talang+Agung+Kepanjen",
+                image: "tahu campur.jpg",
+            },
+            {
+                id: 5,
+                name: "Rawon Nguling",
+                category: "Makanan",
+                desc: "Sup daging sapi berkuah hitam pekat yang menggunakan bumbu khas kluwek, memberikan aroma unik dan rasa gurih mendalam.",
+                ingredients: ["Daging Sapi (Chuck)", "Kluwek (Buah Kepayang)", "Bawang Merah & Putih", "Kunyit", "Tauge Pendek"],
+                culture: "Dikenal sebagai salah satu sup tertua di Jawa Timur, kerap disebut sebagai kuliner kebanggaan warisan leluhur.",
+                mitra: "Warung Rawon Legendaris Malang",
+                location: "Kawasan Alun-Alun Tugu & Kota Malang",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=Rawon+Nguling+Malang",
+                image: "rawon.jpg",
+            },
+            {
+                id: 6,
+                name: "Rujak Cingur",
+                category: "Makanan",
+                desc: "Irisan sayuran rebus, buah segar, lontong, tahu, tempe, dan irisan cingur (hidung sapi) dengan bumbu petis kacang ulek.",
+                ingredients: ["Cingur Sapi", "Lontong", "Tahu & Tempe", "Sayuran Rebus", "Petis Udang Asli", "Kacang Tanah"],
+                culture: "Kuliner ikonik Jawa Timur yang memadukan keunikan tekstur cingur kenyal dengan gurih manisnya petis udang.",
+                mitra: "Rujak Cingur Bu Mella",
+                location: "Jl. Kolonel Sugiono, Sukoharjo, Kota Malang",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=Rujak+Cingur+Malang",
+                image: "rujak.jpg",
+            },
+            {
+                id: 7,
+                name: "Pecel Kawi",
+                category: "Makanan",
+                desc: "Aneka sayuran rebus segar seperti bayam, kangkung, tauge, dan kacang panjang yang disiram sambal kacang tanah ulek beraroma daun jeruk.",
+                ingredients: ["Bayam & Kangkung", "Tauge", "Sambal Kacang Khas", "Peyek Kacang", "Nasi Putih Hangat"],
+                culture: "Menu sarapan merakyat yang kaya serat dan vitamin, menjadi bagian penting keseharian warga Malang.",
+                mitra: "Pecel Kawi Malang",
+                location: "Jl. Kawi Atas No. 43B, Gading Kasri, Kota Malang",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=Pecel+Kawi+Malang",
+                image: "pecel.jpg",
+            },
+            {
+                id: 8,
+                name: "Sego Resek",
+                category: "Makanan",
+                desc: "Nasi goreng tradisional khas Malang yang dimasak dengan kuah kaldu ayam kampung, kol, tauge, suwiran ayam, dan jeroan di atas wajan arang.",
+                ingredients: ["Nasi Putih", "Kaldu Ayam Kampung", "Kol & Tauge", "Suwiran Ayam", "Bumbu Rempah Arang"],
+                culture: "Kuliner malam unik berjuluk 'resek' (sampah) karena dulunya dijajakan di dekat tempat pembuangan, kini menjadi buruan kuliner legendaris.",
+                mitra: "Sego Resek Kasin",
+                location: "Jl. Brigjen Katamso (Kasin), Kota Malang",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=Sego+Resek+Kasin+Malang",
+                image: "resek.jpg",
+            },
+
+            // --- MINUMAN (5 Item) ---
+            {
+                id: 9,
+                name: "Wedang Angsle",
+                category: "Minuman",
+                desc: "Minuman manis berkuah santan hangat/dingin beraroma vanili dan pandan, berisi petulo, mutiara, kacang hijau, dan potongan roti tawar.",
+                ingredients: ["Santan Kelapa", "Daun Pandan", "Petulo", "Kacang Hijau", "Roti Tawar", "Susu Kental Manis"],
+                culture: "Minuman tradisional malam hari yang sangat populer di Malang untuk menghangatkan tubuh di tengah hawa dingin pegunungan.",
+                mitra: "Angsle & Ronde Titoni",
+                location: "Jl. Zainul Arifin No. 17, Sukoharjo, Kec. Klojen, Kota Malang",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=Ronde+Titoni+Malang",
+                image: "angsle.jpg",
+            },
+            {
+                id: 10,
+                name: "Wedang Ronde",
+                category: "Minuman",
+                desc: "Minuman jahe hangat manis berisi bola-bola ketan berisi pasta kacang tanah, kolang-kaling, dan roti tawar.",
+                ingredients: ["Air Jahe Merah", "Gula Merah", "Bola Ketan Isi Kacang", "Kolang-kaling", "Roti Tawar"],
+                culture: "Warisan kuliner akulturasi Tionghoa-Jawa yang menjadi ikon minuman malam di Malang sejak puluhan tahun lalu.",
+                mitra: "Ronde Titoni Malang",
+                location: "Jl. Zainul Arifin No. 17, Sukoharjo, Kec. Klojen, Kota Malang",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=Ronde+Titoni+Malang",
+                image: "ronde.jpg",
+            },
+            {
+                id: 11,
+                name: "Es Teller Dempo",
+                category: "Minuman",
+                desc: "Es campur legendaris berisi serutan es, alpukat segar, nangka, kelapa muda, dan siraman sirup mocca serta susu kental manis.",
+                ingredients: ["Alpukat Mentega", "Nangka Madu", "Kelapa Muda", "Susu Kental Manis", "Sirup Mocca Spesial"],
+                culture: "Berawal dari kawasan SMAK Dempo Malang, es teller ini telah menjadi legenda kuliner penyegar dahaga lintas generasi.",
+                mitra: "Es Teller Dempo No. 1",
+                location: "Jl. Dempo, Oro-oro Dowo, Kec. Klojen, Kota Malang",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=Es+Teller+Dempo+Malang",
+                image: "esteler.jpg",
+            },
+            {
+                id: 12,
+                name: "Wedang Jahe Emprit",
+                category: "Minuman",
+                desc: "Minuman seduhan jahe emprit (jahe kecil beraroma tajam) asli pegunungan Malang dicampur gula jawa dan serai.",
+                ingredients: ["Jahe Emprit", "Gula Merah Aren", "Batang Serai", "Kayu Manis"],
+                culture: "Minuman herbal tradisional turun-temurun untuk menjaga kebugaran tubuh dan menangkal angin dingin.",
+                mitra: "Warung Wedang Tradisional Malang",
+                location: "Kawasan Wisata Pujon & Malang",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=Pujon+Kabupaten+Malang",
+                image: "jahe.jpg",
+            },
+            {
+                id: 13,
+                name: "Es Dawet Ireng Malang",
+                category: "Minuman",
+                desc: "Minuman tradisional berisis butiran dawet hitam dari abu jerami padi, disajikan dengan kuah santan gurih dan kinca gula jawa.",
+                ingredients: ["Dawet Hitam Alami", "Santan Kelapa", "Gula Jawa Cair", "Es Serut"],
+                culture: "Menampilkan warna hitam khas dari pembakaran jerami alami, memberikan sensasi gurih manis yang menyegarkan.",
+                mitra: "Sentra Dawet Tradisional Malang",
+                location: "Pasar Besar Malang",
+                gmaps: "https://www.google.com/maps/search/?api=1&query=Pasar+Besar+Malang",
+                image: "Ireng.jpg",
+            },
+        ];
+
+        let currentCategory = "Semua";
+        let searchQuery = "";
+
+        // Render Catalog Grid with Comprehensive Detailed Cards directly visible
+        function renderCatalog() {
+            const grid = document.getElementById("catalogGrid");
+            const emptyState = document.getElementById("emptyState");
+            const resultCount = document.getElementById("resultCount");
+
+            const filtered = culinaryData.filter(item => {
+                const matchCategory = currentCategory === "Semua" || item.category === currentCategory;
+                const query = searchQuery.toLowerCase();
+                const matchSearch = item.name.toLowerCase().includes(query) ||
+                                    item.desc.toLowerCase().includes(query) ||
+                                    item.mitra.toLowerCase().includes(query) ||
+                                    item.location.toLowerCase().includes(query);
+                return matchCategory && matchSearch;
+            });
+
+            resultCount.innerText = `Menampilkan ${filtered.length} menu`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+            grid.innerHTML = filtered.map(item => {
+                // Encode WhatsApp Share Message
+                const waText = encodeURIComponent(`Rekomendasi Kuliner Tradisional Malang: *${item.name}* (${item.mitra}). Lokasi: ${item.location}. Yuk cek E-Katalog Kuliner Malang!`);
+                const waUrl = `https://wa.me/?text=${waText}`;
+
+                return `
+                <div class="bg-white dark:bg-zinc-900 rounded-2xl border border-zinc-200 dark:border-zinc-800 shadow-md overflow-hidden flex flex-col justify-between transition-all duration-300">
+                    <div>
+                        <!-- Image Header -->
+                        <div class="relative h-52 overflow-hidden bg-zinc-800">
+                            <img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x400/9b2c2c/ffffff?text=Kuliner+Malang'">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                            <span class="absolute top-3 left-3 ${item.category === 'Makanan' ? 'bg-brand-500' : 'bg-amberWarm-600'} text-white text-[10px] font-bold px-2.5 py-1 rounded-md uppercase tracking-wider shadow">
+                                ${item.category}
+                            </span>
+                            <div class="absolute bottom-3 left-4 right-4">
+                                <h4 class="text-xl font-bold text-white leading-tight">${item.name}</h4>
+                            </div>
+                        </div>
+
+                        <!-- Card Body Details -->
+                        <div class="p-6 space-y-4">
+                            <!-- Description -->
+                            <p class="text-xs sm:text-sm text-zinc-600 dark:text-zinc-300 leading-relaxed">${item.desc}</p>
+
+                            <!-- Ingredients & Culture Grid -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div class="bg-zinc-50 dark:bg-zinc-800/50 p-3 rounded-xl border border-zinc-200 dark:border-zinc-700/60">
+                                    <h5 class="text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-1.5 flex items-center gap-1">
+                                        <i class="fa-solid fa-basket-shopping"></i> Bahan Utama
+                                    </h5>
+                                    <ul class="list-disc list-inside text-[11px] text-zinc-600 dark:text-zinc-300 space-y-0.5">
+                                        ${item.ingredients.map(ing => `<li>${ing}</li>`).join('')}
+                                    </ul>
+                                </div>
+                                <div class="bg-zinc-50 dark:bg-zinc-800/50 p-3 rounded-xl border border-zinc-200 dark:border-zinc-700/60">
+                                    <h5 class="text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-1.5 flex items-center gap-1">
+                                        <i class="fa-solid fa-landmark"></i> Nilai Budaya
+                                    </h5>
+                                    <p class="text-[11px] text-zinc-600 dark:text-zinc-300 leading-relaxed">${item.culture}</p>
+                                </div>
+                            </div>
+
+                            <!-- Mitra Warung Info -->
+                            <div class="bg-brand-50/70 dark:bg-brand-950/40 p-3.5 rounded-xl border border-brand-200/60 dark:border-brand-900/50">
+                                <h5 class="text-[11px] font-bold uppercase tracking-wider text-brand-700 dark:text-brand-300 mb-1 flex items-center justify-between">
+                                    <span class="flex items-center gap-1"><i class="fa-solid fa-store"></i> Warung Mitra Rekomendasi</span>
+                                    <a href="${item.gmaps}" target="_blank" class="text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1 text-[11px] font-bold bg-white dark:bg-zinc-900 px-2 py-0.5 rounded shadow-sm border border-emerald-200 dark:border-emerald-800">
+                                        <i class="fa-solid fa-map-location-dot"></i> Buka Gmaps
+                                    </a>
+                                </h5>
+                                <p class="text-xs font-bold text-zinc-800 dark:text-zinc-200 mt-1">${item.mitra}</p>
+                                <p class="text-[11px] text-zinc-500 dark:text-zinc-400 mt-0.5"><i class="fa-solid fa-location-dot mr-1 text-brand-500"></i>${item.location}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Card Footer Actions -->
+                    <div class="px-6 pb-6 pt-0">
+                        <div class="pt-3 border-t border-zinc-100 dark:border-zinc-800 flex items-center justify-between gap-3">
+                            <a href="${waUrl}" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold py-2.5 px-4 rounded-xl flex items-center justify-center gap-2 transition shadow-sm">
+                                <i class="fa-brands fa-whatsapp text-sm"></i> Bagikan ke WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            `;
+            }).join('');
+        }
+
+        // Search & Filter Event Listeners
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+            searchQuery = e.target.value;
+            renderCatalog();
+        });
+
+        const catButtons = document.querySelectorAll(".cat-btn");
+        catButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                catButtons.forEach(b => {
+                    b.classList.remove("bg-brand-500", "text-white");
+                    b.classList.add("bg-zinc-100", "dark:bg-zinc-800", "text-zinc-600", "dark:text-zinc-300");
+                });
+                btn.classList.add("bg-brand-500", "text-white");
+                btn.classList.remove("bg-zinc-100", "dark:bg-zinc-800", "text-zinc-600", "dark:text-zinc-300");
+
+                currentCategory = btn.getAttribute("data-category");
+                renderCatalog();
+            });
+        });
+
+        function resetSearch() {
+            document.getElementById("searchInput").value = "";
+            searchQuery = "";
+            currentCategory = "Semua";
+            catButtons.forEach(b => {
+                if(b.getAttribute("data-category") === "Semua") {
+                    b.classList.add("bg-brand-500", "text-white");
+                    b.classList.remove("bg-zinc-100", "dark:bg-zinc-800", "text-zinc-600", "dark:text-zinc-300");
+                } else {
+                    b.classList.remove("bg-brand-500", "text-white");
+                    b.classList.add("bg-zinc-100", "dark:bg-zinc-800", "text-zinc-600", "dark:text-zinc-300");
+                }
+            });
+            renderCatalog();
+        }
+
+        // Dark/Light Theme Switcher
+        const themeToggle = document.getElementById("themeToggle");
+        themeToggle.addEventListener("click", () => {
+            const html = document.documentElement;
+            if (html.classList.contains("dark")) {
+                html.classList.remove("dark");
+                localStorage.setItem("theme", "light");
+            } else {
+                html.classList.add("dark");
+                localStorage.setItem("theme", "dark");
+            }
+        });
+
+        // Initialize Theme preference
+        if (localStorage.getItem("theme") === "dark" || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add("dark");
+        } else {
+            document.documentElement.classList.remove("dark");
+        }
+
+        // Initial Render on window load
+        window.onload = function() {
+            renderCatalog();
+        };
+    </script>
+</body>
+</html>
